@@ -2,9 +2,9 @@ package br.com.danilosilva.despesa.expense.application.api;
 
 import br.com.danilosilva.despesa.expense.domain.ExpenseType;
 import lombok.Value;
-import javax.validation.constraints.NotBlank;
-import javax.validation.constraints.NotNull;
-import javax.validation.constraints.Size;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.NotNull;
+import jakarta.validation.constraints.Size;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 
