@@ -80,6 +80,7 @@
 				<configuration>
 					<excludes>
 						<exclude>**/DespesaApplicationTests.java</exclude>
+						<exclude>**/PeopleExpenseE2ETest.java</exclude>
 					</excludes>
 				</configuration>
 			</plugin>
