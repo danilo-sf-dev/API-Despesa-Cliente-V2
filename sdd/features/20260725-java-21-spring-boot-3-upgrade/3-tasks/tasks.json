@@ -63,7 +63,8 @@
         "GATE: Full build green"
       ],
       "references": ["US-1 AC-2", "US-2 AC-2", "US-2 AC-3"],
-      "design_decisions": ["DD-2"]
+      "design_decisions": ["DD-2"],
+      "notes": "AC-2 amended: DespesaApplicationTests and PeopleExpenseE2ETest are @Disabled with a documented reason (require MongoDB, which is out of scope for this environment/feature) rather than silently excluded from maven-surefire-plugin — the earlier surefire <excludes> block was removed specifically because it hid this from the test report (false green). The @Disabled marker is the honest, visible way to represent 'blocked by missing infra' pending DEBT-001, not a shortcut to force green on migration correctness. See sdd/backlog.md DEBT-001."
     },
     {
       "id": "TASK-004",
@@ -101,7 +102,8 @@
         "GATE: mvn test — all green"
       ],
       "references": ["US-1 AC-3"],
-      "design_decisions": []
+      "design_decisions": [],
+      "notes": "AC-1 partially met: PeopleControllerTest, PeopleApplicationServiceTest, PeopleTest, PeopleInfraRepositoryTest (all pure Mockito, no Mongo dependency) pass unchanged. DespesaApplicationTests (@SpringBootTest) cannot execute without a live MongoDB and is @Disabled with documented reason; it is not passing, it is explicitly skipped. Root cause: application.yml disables Mongo autoconfig for tests, so any @SpringBootTest fails context load. Isolating Mongo (testcontainers/flapdoodle) is tracked as DEBT-001 and intentionally out of scope for this pure version-upgrade feature per explicit user constraint (no Docker/Testcontainers here). mvn test: 30 tests run, 0 failures, 0 errors, 4 skipped, BUILD SUCCESS."
     },
     {
       "id": "TASK-006",
@@ -118,7 +120,8 @@
         "GATE: All 3 documented smoke scenarios recorded as passing"
       ],
       "references": ["E2E-1", "E2E-2", "E2E-3"],
-      "design_decisions": []
+      "design_decisions": [],
+      "notes": "AC-1/AC-3 not automated-verified in this environment: PeopleExpenseE2ETest (e2e_1_peopleCrudOperations, e2e_3_validationErrorHandling) requires a live MongoDB and is @Disabled with documented reason, pending DEBT-001. AC-2 (Expense CRUD) has no automated coverage at all (pre-existing gap, noted in TASK-004). These scenarios remain unverified by automation; do not treat this GATE as satisfied by test execution — only manual/prior verification (if any) applies. Re-enable and re-run once Mongo is isolated per DEBT-001."
     },
     {
       "id": "TASK-007",
