@@ -5,15 +5,3 @@ server:
 springdoc:
   swagger-ui:
     path: /public/swagger
-
-spring:
-  autoconfigure:
-    exclude:
-      - org.springframework.boot.autoconfigure.mongo.MongoAutoConfiguration
-      - org.springframework.boot.autoconfigure.data.mongo.MongoDataAutoConfiguration
-  data:
-    mongodb:
-      authentication-database: admin
-      uri: mongodb://localhost:27017
-      database: boot-mongodb
-      auto-index-creation: true
